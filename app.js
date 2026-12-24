@@ -55,7 +55,7 @@ function chart(f) {
 ${[-20, 0, 20, 30].map(v => `<path d="M40 ${Y(v)}H400" stroke="var(--line)"/><text x="34" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}${[0, 100, 200, 300].map(v => `<text x="406" y="${P(v) + 4}">${v}</text>`).join('')}
 ${p.map((v, i) => `<rect x="${X(i)}" y="${P(v)}" width="20" height="${v * .5}" fill="#4d8fd6"/><text x="${X(i) + 10}" y="248" text-anchor="middle">${i + 1}</text>`).join('')}
 <path d="M40 230H400" stroke="var(--ink)"/><polyline points="${t.map((v, i) => (X(i) + 10) + ',' + Y(v)).join(' ')}" fill="none" stroke="#d8343f" stroke-width="3.5"/>
-<text x="34" y="20" text-anchor="end">℃</text><text x="406" y="20">mm</text><text x="406" y="248">月</text></svg><figcaption>折れ線が気温、棒が降水量や。特徴をつかむためのモデル図やで。</figcaption></figure>`;
+<text x="34" y="20" text-anchor="end">℃</text><text x="406" y="20">mm</text><text x="406" y="248">月</text></svg><figcaption>折れ線は気温、棒は降水量を表す。気候の特徴をもとにした模式図。</figcaption></figure>`;
 }
 // fig フォルダの図。答え合わせのあとは、figa（答えをかきこんだ図）にさしかえる
 const pic = (f, alt) => `<img src="fig/${encodeURIComponent(f)}.svg" width="440" height="250" alt="${esc(alt)}">`;
