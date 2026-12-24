@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高校入試の復習ノート</title>
+<meta name="description" content="中学生の高校入試対策。社会と理科を、関西弁の解説と覚え方で復習するサイト。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffd34d;color:#17202e;font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.top{max-width:1000px;margin:auto;padding:26px 16px 24px}h1,h2{font-family:"Shippori Antique B1","Hiragino Sans",sans-serif;font-weight:400;line-height:1.25;margin:0}h1{font-size:clamp(32px,7vw,52px)}.top p{margin:8px 0 0;font-size:17px}
+img{display:block;width:100%;height:clamp(200px,38vw,380px);object-fit:cover;object-position:60% 45%}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+nav a{color:#fff;text-decoration:none;padding:30px max(16px,3vw) 36px;background:#bd1c2b}nav a+a{background:#0b5a5e}nav h2{font-size:42px}nav p{margin:6px 0 0}nav b{display:inline-block;margin-top:16px;background:#fff;color:#17202e;border-radius:6px;padding:10px 18px}
+a:focus-visible{outline:4px solid #17202e;outline-offset:-6px}a:hover b{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="top"><h1>高校入試の復習ノート</h1><p>猫は寝ててええ。受験生は、10問だけ起きとこか。</p></div>
+<img src="cat.jpg" width="1200" height="720" alt="窓ぎわで気持ちよさそうに眠る、青い首輪の灰色の猫">
+<nav>
+<a href="shakai/"><h2>社会</h2><p>地理・歴史・公民</p><b data-k="rekishi-note-v1">社会をやる</b></a>
+<a href="rika/"><h2>理科</h2><p>物理・化学・生物・地学</p><b data-k="rika-note-v1">理科をやる</b></a>
+</nav>
+<script>
+// 今日の復習がたまってる教科には、問題数を出す
+{ const d = new Date(), p = n => String(n).padStart(2, '0'), today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+document.querySelectorAll('[data-k]').forEach(b => { try { const n = Object.values(JSON.parse(localStorage.getItem(b.dataset.k)).note).filter(x => x.due <= today).length; if (n) b.textContent += '（今日の復習 ' + n + '問）'; } catch (e) {} }); }
+</script>
+</body>
+</html>

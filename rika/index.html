@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>理科の復習ノート</title>
+<meta name="description" content="中学生の高校入試対策。理科の四択と計算問題を、関西弁の解説と覚え方で復習するサイト。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="rika" data-key="rika-note-v1" data-special="計算" data-label="計算だけやる">
+<header>
+<svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g class="ship"><circle cx="655" cy="118" r="76" fill="#ffd34d"/><path d="M655 42a76 76 0 0 1 0 152a100 100 0 0 0 0-152z" fill="#f0a63a"/><ellipse cx="655" cy="118" rx="122" ry="26" fill="none" stroke="#f7efe0" stroke-width="9" transform="rotate(-16 655 118)"/><path d="M583 118a76 76 0 0 1 144 -34l-72 34z" fill="#ffd34d"/>
+<g fill="#f7efe0"><circle cx="520" cy="60" r="4"/><circle cx="800" cy="70" r="5"/><circle cx="770" cy="190" r="4"/><circle cx="470" cy="120" r="3"/></g>
+<path d="M466 150h48v62l62 92q10 22-14 24H418q-24-2-14-24l62-92z" fill="#cfeeea"/><path d="M439 256h102l35 50q8 20-14 22H418q-22-2-14-22z" fill="#ef5a4c"/><path d="M458 142h64v14h-64z" fill="#f7efe0"/><g fill="#ffd9d2"><circle cx="470" cy="290" r="9"/><circle cx="500" cy="274" r="6"/><circle cx="520" cy="302" r="11"/></g>
+<path d="M598 210h32v92a16 16 0 0 1-32 0zM652 210h32v92a16 16 0 0 1-32 0z" fill="#cfeeea"/><path d="M598 262h32v40a16 16 0 0 1-32 0z" fill="#ffd34d"/><path d="M652 246h32v56a16 16 0 0 1-32 0z" fill="#7bd0a0"/><path d="M584 226h114v14H584z" fill="#f7efe0"/></g>
+<path d="M0 316h900v24H0z" fill="#063c40"/></svg>
+<div><a href="../">教科をえらぶ</a><h1>理科の復習ノート</h1><p>物理・化学・生物・地学</p></div>
+</header>
+<main>
+<p id="msg" role="status">問題を読みこんでるで。ちょっと待ってな。</p>
+<div id="home" hidden>
+<section class="due"><h2>今日の復習</h2><p><b id="dueN">0</b> 問 <span class="sub" id="dueT"></span></p>
+<div class="row"><button class="go" id="bDue">復習やるで</button><button id="bTen">おまかせ10問</button><button id="bOrd">特訓</button></div></section>
+<section><h2>どの単元いく？</h2><p class="sub">棒は、最後に解いたとき正解やった問題の割合や。「重点」は、とくに出やすくしてる単元やで。1回10問までにしとくわ。</p><div id="units"></div></section>
+<section><h2>復習ノート</h2><p class="sub">間違えた問題は勝手にたまっていくで。復習で正解したら次は明日、その次は3日後に出るわ。3回続けて正解したら卒業や。</p>
+<div id="note"></div><p style="margin-top:14px"><button id="bAll">ノートの問題を全部やる</button></p></section>
+<section><details><summary>記録を別の端末に移す</summary><p>記録はこの端末のブラウザだけに残るで。文字をコピーして、別の端末の同じ欄に貼りつけたら引きつげるわ。</p>
+<textarea id="code" aria-label="記録の文字"></textarea><div class="row"><button id="bOut">記録を書き出す</button><button id="bIn">この記録を読みこむ</button></div><p id="ioMsg" role="status"></p></details></section>
+</div>
+<div id="play" hidden>
+<div class="top"><span id="pos"></span><button id="bQuit">やめる</button></div>
+<p class="sub" id="un"></p><p id="q"></p><p class="sub" id="how" hidden>順番どおりにタップしてな。もういっぺんタップしたら取り消せるで。</p><div id="fig"></div><div id="opts"></div><p id="chk" hidden><button class="go" id="bChk">答え合わせや</button></p>
+<div id="fb" aria-live="polite" hidden><h2 id="res"></h2><p id="cheer"></p><p id="ex"></p><p id="tip" hidden><b>覚え方</b><span id="tipT"></span></p><p class="sub" id="nt"></p><div class="row"><button class="go" id="bNext">次へ</button><button id="bLuck">まぐれやからノートに入れとく</button></div></div>
+</div>
+<div id="end" hidden>
+<div id="win" hidden><p><span>自分やるやん！</span><span>爆速で全問正解やん！</span></p>
+<img src="../cat.jpg" width="1200" height="720" alt="窓ぎわで気持ちよさそうに眠る、青い首輪の灰色の猫"></div><h2 id="eH"></h2><p id="eT" style="margin:12px 0 22px"></p><div id="eL"></div><p style="margin-top:22px"><button class="go" id="bHome">はじめの画面へ</button></p></div>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

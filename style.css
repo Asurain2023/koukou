@@ -1,0 +1,46 @@
+:root{--top:#bd1c2b;--bg:#fff;--ink:#17202e;--sub:#566072;--line:#cfd4dc;--soft:#f1f3f6;--sea:#17305c;--on:#fff;--red:#bd1c2b;--ok:#0b6b57;--okbg:#e0f3ed;--ngbg:#fce6e7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a2b;--ink:#eef2f8;--sub:#a9b5c8;--line:#3a4962;--soft:#1a273d;--sea:#a9c5f5;--on:#101a2b;--red:#ff8a90;--ok:#7fdcc2;--okbg:#143b36;--ngbg:#46212b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a2b;--ink:#eef2f8;--sub:#a9b5c8;--line:#3a4962;--soft:#1a273d;--sea:#a9c5f5;--on:#101a2b;--red:#ff8a90;--ok:#7fdcc2;--okbg:#143b36;--ngbg:#46212b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Shippori Antique B1","Hiragino Sans",sans-serif;font-weight:400;line-height:1.3;margin:0}
+h2{font-size:23px}p{margin:0}
+main{max-width:860px;margin:auto;padding:28px 16px 64px}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border:2px solid var(--sea);border-radius:6px;background:transparent;color:var(--sea);cursor:pointer}
+button.go{background:var(--sea);color:var(--on)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sub{color:var(--sub);font-size:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--top);color:#fff;position:relative;overflow:hidden;height:clamp(250px,42vw,340px)}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header div{position:relative;max-width:860px;margin:auto;padding:24px 16px}
+header h1{font-size:clamp(32px,6vw,48px)}
+@media(min-width:760px){.ship{transform:translateX(150px)}}
+body.play header{display:none}
+#home section{margin-bottom:36px}
+.due{background:var(--soft);padding:20px;border-radius:8px;display:grid;gap:14px}
+.due b{font-size:44px;line-height:1;color:var(--red)}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.unit button{grid-row:1/3;grid-column:2}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;min-height:32px}
+details p{margin-top:8px}.a{color:var(--ok);font-weight:700}.x{color:var(--red)}
+textarea{width:100%;min-height:90px;font-size:16px;padding:10px;margin:10px 0;background:var(--bg);color:var(--ink);border:1px solid var(--sub);border-radius:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+#q{font-size:clamp(20px,3.4vw,25px);line-height:1.6;margin:6px 0 22px}
+#opts{display:grid;gap:10px}#opts button{text-align:left;color:var(--ink);border-color:var(--line);font-weight:400;font-size:17px}
+#opts button:disabled{opacity:1}#opts .hit{background:var(--okbg);border-color:var(--ok);font-weight:700}#opts .miss{background:var(--ngbg);border-color:var(--red)}
+#how{margin:-12px 0 14px}#chk{margin-top:14px}#opts .o{display:flex;gap:12px;align-items:center}.o i{flex:none;width:32px;height:32px;border:2px solid var(--sub);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}#opts .on{border-color:var(--sea)}.on i{background:var(--sea);border-color:var(--sea);color:var(--on)}.o small{margin-left:auto;flex:none;font-size:14px;font-weight:700}
+#fb{margin-top:22px;display:grid;gap:12px}#fb h2{font-size:26px}
+#win{margin:0 0 26px;background:#ffd34d;color:#17202e;border-radius:8px;overflow:hidden;text-align:center;padding:22px 14px 0}
+#win p{font:400 clamp(24px,6vw,38px)/1.35 "Shippori Antique B1","Hiragino Sans",sans-serif}#win span{display:inline-block}
+#win img{display:block;width:calc(100% + 28px);max-width:none;height:auto;margin:18px -14px 0}
+.rika{--top:#0b5a5e}
+header a{color:#fff;display:inline-block;min-height:44px;padding:8px 0}
+h3{font:700 18px/1.4 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;margin:26px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.hot{font-size:13px;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:0 6px;margin-left:6px;white-space:nowrap}
+#tip,.tip{background:var(--soft);border-radius:8px;padding:12px 14px}#tip b,.tip b{color:var(--red);margin-right:8px}
+#fig svg{display:block;width:100%;max-width:440px;height:auto;margin:-6px 0 18px}
+#fig text{fill:var(--ink);font-size:13px}#fig figcaption{font-size:13px;color:var(--sub);margin:-12px 0 16px}#fig figure{margin:0}
+#cheer{margin-top:10px}
