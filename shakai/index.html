@@ -6,7 +6,7 @@
 <title>社会の復習ノート</title>
 <meta name="description" content="中学生の高校入試対策。社会の四択と年代の並べ替えを、関西弁の解説と覚え方で復習するサイト。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body class="shakai" data-key="rekishi-note-v1" data-special="並べ替え" data-label="並べ替えだけやる">
 <header>
@@ -26,12 +26,19 @@
 <p id="msg" role="status">問題を読みこんでるで。ちょっと待ってな。</p>
 <div id="home" hidden>
 <section class="due"><h2>今日の復習</h2><p><b id="dueN">0</b> 問 <span class="sub" id="dueT"></span></p>
-<div class="row"><button class="go" id="bDue">復習やるで</button><button id="bTen">おまかせ10問</button><button id="bOrd">特訓</button></div></section>
+<div class="row"><button class="go" id="bDue">復習やるで</button><button class="hotb" id="bWeak">弱点を得意に変える</button><button id="bTen">おまかせ10問</button><button id="bOrd">特訓</button></div></section>
 <section><h2>どの単元いく？</h2><p class="sub">棒は、最後に解いたとき正解やった問題の割合や。「重点」は、とくに出やすくしてる単元やで。1回10問までにしとくわ。</p><div id="units"></div></section>
 <section><h2>復習ノート</h2><p class="sub">間違えた問題は勝手にたまっていくで。復習で正解したら次は明日、その次は3日後に出るわ。3回続けて正解したら卒業や。</p>
 <div id="note"></div><p style="margin-top:14px"><button id="bAll">ノートの問題を全部やる</button></p></section>
 <section><details><summary>記録を別の端末に移す</summary><p>記録はこの端末のブラウザだけに残るで。文字をコピーして、別の端末の同じ欄に貼りつけたら引きつげるわ。</p>
 <textarea id="code" aria-label="記録の文字"></textarea><div class="row"><button id="bOut">記録を書き出す</button><button id="bIn">この記録を読みこむ</button></div><p id="ioMsg" role="status"></p></details></section>
+</div>
+<div id="weak" hidden>
+<div class="top"><h2>弱点を得意に変える</h2><button id="bBack">もどる</button></div>
+<p>点を落としやすいテーマだけ集めたで。基本、標準、実戦の順に、階段みたいに上がっていくんや。全部正解したら「得意！」に変わるで。</p>
+<p class="sub" id="wSum" style="margin-top:8px"></p>
+<div id="themes"></div>
+<p style="margin-top:18px"><button id="bMix">全テーマからまぜて10問</button></p>
 </div>
 <div id="play" hidden>
 <div class="top"><span id="pos"></span><button id="bQuit">やめる</button></div>
@@ -42,6 +49,6 @@
 <div id="win" hidden><p><span>自分やるやん！</span><span>爆速で全問正解やん！</span></p>
 <img src="../cat.jpg" width="1200" height="720" alt="窓ぎわで気持ちよさそうに眠る、青い首輪の灰色の猫"></div><h2 id="eH"></h2><p id="eT" style="margin:12px 0 22px"></p><div id="eL"></div><p style="margin-top:22px"><button class="go" id="bHome">はじめの画面へ</button></p></div>
 </main>
-<script src="../app.js"></script>
+<script src="../app.js?v=2"></script>
 </body>
 </html>

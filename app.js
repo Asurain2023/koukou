@@ -31,11 +31,11 @@ function csv(t) {
   const h = rows.shift().map(x => x.trim());
   return rows.map(x => Object.fromEntries(h.map((k, i) => [k, (x[i] || '').trim()]))).filter(x => x.id && x.question && x.answer);
 }
-const show = v => { for (const k of ['home', 'play', 'end']) $(k).hidden = k !== v; document.body.classList.toggle('play', v !== 'home'); scrollTo(0, 0); };
+const show = v => { for (const k of ['home', 'weak', 'play', 'end']) $(k).hidden = k !== v; document.body.classList.toggle('play', v !== 'home'); scrollTo(0, 0); };
 const noted = () => Q.filter(q => S.note[q.id]);
 const dueQ = () => noted().filter(q => S.note[q.id].due <= day());
 const item = q => { const n = S.note[q.id], t = S.stat[q.id] || {};
-  return `<details><summary>${esc(q.question)}</summary><p class="a">正解：${esc(q.answer)}</p>${t.last ? `<p class="x">前に選んだ答え：${esc(t.last)}</p>` : ''}<p>${esc(q.explanation)}</p>${q.tip ? `<p class="tip"><b>覚え方</b>${esc(q.tip)}</p>` : ''}${n ? `<p class="sub">間違えた回数 ${Number(t.miss) || 0}回、続けて正解 ${Number(n.s) || 0}/3、次の復習 ${n.due <= day() ? '今日' : esc(n.due.slice(5).replace('-', '/'))}</p>` : ''}</details>`; };
+  return `<details><summary>${esc(q.question)}</summary><p class="a">正解：${esc(q.answer)}</p>${t.last ? `<p class="x">前に選んだ答え：${esc(t.last)}</p>` : ''}${q.fig && !q.fig.includes(';') ? pic(q.figa || q.fig, q.alt).replace('<img', '<img class="mini" loading="lazy"') : ''}<p>${esc(q.explanation)}</p>${q.tip ? `<p class="tip"><b>覚え方</b>${esc(q.tip)}</p>` : ''}${n ? `<p class="sub">間違えた回数 ${Number(t.miss) || 0}回、続けて正解 ${Number(n.s) || 0}/3、次の復習 ${n.due <= day() ? '今日' : esc(n.due.slice(5).replace('-', '/'))}</p>` : ''}</details>`; };
 
 function home() {
   S.run = null; save();
@@ -57,7 +57,21 @@ ${p.map((v, i) => `<rect x="${X(i)}" y="${P(v)}" width="20" height="${v * .5}" f
 <path d="M40 230H400" stroke="var(--ink)"/><polyline points="${t.map((v, i) => (X(i) + 10) + ',' + Y(v)).join(' ')}" fill="none" stroke="#d8343f" stroke-width="3.5"/>
 <text x="34" y="20" text-anchor="end">℃</text><text x="406" y="20">mm</text><text x="406" y="248">月</text></svg><figcaption>折れ線が気温、棒が降水量や。特徴をつかむためのモデル図やで。</figcaption></figure>`;
 }
-function start(list) { if (!list.length) return; S.run = { ids: mix(list).map(q => q.id), i: 0, ok: 0, bad: [] }; save(); ask(); }
+// fig フォルダの図。答え合わせのあとは、figa（答えをかきこんだ図）にさしかえる
+const pic = (f, alt) => `<img src="fig/${encodeURIComponent(f)}.svg" width="440" height="250" alt="${esc(alt)}">`;
+
+// ---- 弱点を得意に変える：テーマごとに、基本→標準→実戦の順で解く
+const STEP = { 1: '基本', 2: '標準', 3: '実戦' };
+const themes = () => { const m = new Map(); Q.filter(q => q.theme).sort((a, b) => a.id < b.id ? -1 : 1).forEach(q => m.set(q.theme, [...(m.get(q.theme) || []), q])); return m; };
+function weak() {
+  S.run = null; save(); const m = themes(); let done = 0;
+  $('themes').innerHTML = [...m].map(([t, a]) => {
+    const k = a.filter(q => S.stat[q.id]?.good).length, tried = a.some(q => S.stat[q.id]), win = k === a.length; if (win) done++;
+    return `<div class="unit"><span>${esc(t)} <span class="sub">${k}/${a.length}問</span> <span class="lv${win ? ' win' : ''}">${win ? '得意！' : tried ? '特訓中' : 'これから'}</span></span><div class="bar"><i style="width:${k / a.length * 100}%"></i></div><button data-t="${esc(t)}" aria-label="${esc(t)}を特訓する">${win ? 'もう一度' : '特訓'}</button></div>`; }).join('');
+  $('wSum').textContent = done === m.size ? `${done}テーマ、ぜんぶ得意になったで。弱点、どこ行ったん？` : `${m.size}テーマのうち、${done}テーマが得意になったで。`;
+  show('weak');
+}
+function start(list, theme = '') { if (!list.length) return; S.run = { ids: (theme ? list : mix(list)).map(q => q.id), i: 0, ok: 0, bad: [], theme }; save(); ask(); }
 // 不正解の選択肢が空で、正解に「→」がある問題は、並べ替え問題になる
 const isOrd = q => !q.wrong1 && q.answer.includes('→');
 const isSp = q => C.special === '並べ替え' ? isOrd(q) : q.tag === C.special;
@@ -67,9 +81,9 @@ function ask() {
   cur = by[r.ids[r.i]]; if (!cur) { r.i++; return ask(); }
   const o = isOrd(cur); pick = [];
   if (o) { const a = cur.answer.split('→'); do opts = mix(a); while (opts.join('→') === cur.answer); }
-  else opts = mix([cur.answer, cur.wrong1, cur.wrong2, cur.wrong3].filter(Boolean));
+  else { opts = mix([cur.answer, cur.wrong1, cur.wrong2, cur.wrong3].filter(Boolean)); if (opts.every(x => /^[ア-エ]$/.test(x))) opts.sort(); }
   $('how').hidden = $('chk').hidden = !o; $('bChk').disabled = true;
-  $('pos').textContent = `${r.i + 1} / ${r.ids.length}問`; $('un').textContent = cur.unit; $('q').textContent = cur.question; $('fig').innerHTML = cur.fig ? chart(cur.fig) : '';
+  $('pos').textContent = `${r.i + 1} / ${r.ids.length}問`; $('un').textContent = r.theme ? `${r.theme}・${STEP[cur.step]}` : cur.unit; $('q').textContent = cur.question; $('fig').innerHTML = !cur.fig ? '' : cur.fig.includes(';') ? chart(cur.fig) : pic(cur.fig, cur.alt);
   $('opts').innerHTML = opts.map((t, i) => o ? `<button class="o" data-i="${i}" aria-pressed="false"><i></i><span>${esc(t)}</span></button>` : `<button data-i="${i}">${esc(t)}</button>`).join(''); $('fb').hidden = true; show('play');
 }
 function tap(i) {
@@ -97,15 +111,17 @@ function answer(i) {
   const calm = cur.tag === '静'; // まじめに向き合いたい話題では、ボケを出さない
   $('res').textContent = good ? '正解や！' : '惜しい、不正解や'; $('cheer').textContent = calm ? '' : any(good ? YES : NO); $('cheer').hidden = calm;
   $('ex').textContent = cur.explanation; $('tip').hidden = !cur.tip; $('tipT').textContent = cur.tip; $('nt').textContent = m;
+  if (cur.figa) $('fig').innerHTML = pic(cur.figa, '答えをかきこんだ図。' + cur.alt);
   $('bLuck').hidden = !good; $('bNext').textContent = r.i < r.ids.length ? '次へ' : '結果を見る'; $('fb').hidden = false;
   $('bNext').focus({ preventScroll: true }); $('fb').scrollIntoView({ block: 'nearest' });
 }
+let after = home;
 function finish() {
   const r = S.run, bad = r.bad.map(x => by[x]).filter(Boolean);
   $('eH').textContent = `${r.ids.length}問中 ${r.ok}問正解`;
   $('win').hidden = r.ok !== r.ids.length;
   $('eT').textContent = bad.length ? END(r.ok / r.ids.length) + ' 間違えた問題は復習ノートに入れといたから、今日のうちにもういっぺん解いてみ。' : '';
-  $('eL').innerHTML = bad.map(item).join(''); S.run = null; save(); show('end');
+  $('eL').innerHTML = bad.map(item).join(''); after = r.theme ? weak : home; $('bHome').textContent = r.theme ? '弱点の一覧へ' : 'はじめの画面へ'; S.run = null; save(); show('end');
 }
 $('units').onclick = e => { const b = e.target.closest('button'); if (b) start(draw(Q.filter(q => q.unit === b.dataset.u), 10)); };
 $('opts').onclick = e => { const b = e.target.closest('button'); if (b) tap(+b.dataset.i); };
@@ -118,7 +134,9 @@ $('bOrd').textContent = C.label;
 const draw = (list, n) => { const w = q => { const t = S.stat[q.id]; return (WT[q.weight] || 1) * (t ? .3 + 2 * t.miss / t.n : 1.2); };
   return list.map(q => [Math.log(1 - Math.random()) / w(q), q]).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]); };
 $('bTen').onclick = () => { const a = draw(Q.filter(isSp), 3); start([...a, ...draw(Q.filter(q => !isSp(q)), 10 - a.length)]); };
-$('bNext').onclick = ask; $('bQuit').onclick = home; $('bHome').onclick = home;
+$('bNext').onclick = ask; $('bQuit').onclick = () => S.run?.theme ? weak() : home(); $('bHome').onclick = () => after(); $('bBack').onclick = home; $('bWeak').onclick = weak;
+$('themes').onclick = e => { const b = e.target.closest('button'); if (b) start([...themes().get(b.dataset.t)].sort((a, c) => a.step - c.step), b.dataset.t); };
+$('bMix').onclick = () => start(draw(Q.filter(q => q.theme), 10));
 $('bLuck').onclick = () => { S.note[cur.id] = { s: 0, due: day() }; delete S.grad[cur.id]; save(); $('nt').textContent = '復習ノートに入れといたで。'; $('bLuck').hidden = true; };
 $('bOut').onclick = async () => { const c = $('code'); c.value = JSON.stringify({ stat: S.stat, note: S.note, grad: S.grad }); c.select(); try { await navigator.clipboard.writeText(c.value); $('ioMsg').textContent = 'コピーしたで。'; } catch (e) { $('ioMsg').textContent = '上の文字を全部選んでコピーしてな。'; } };
 $('bIn').onclick = () => { try { const o = JSON.parse($('code').value); if (!o.stat || !o.note) throw 0;

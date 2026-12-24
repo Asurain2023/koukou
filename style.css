@@ -44,3 +44,6 @@ h3{font:700 18px/1.4 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;margin:26p
 #fig svg{display:block;width:100%;max-width:440px;height:auto;margin:-6px 0 18px}
 #fig text{fill:var(--ink);font-size:13px}#fig figcaption{font-size:13px;color:var(--sub);margin:-12px 0 16px}#fig figure{margin:0}
 #cheer{margin-top:10px}
+.hotb{background:var(--red);border-color:var(--red);color:var(--bg)}
+.lv{font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px;background:var(--soft);white-space:nowrap}.lv.win{background:var(--ok);color:var(--bg)}
+#fig img,.mini{display:block;width:100%;max-width:480px;height:auto;border-radius:8px;margin:-6px 0 18px;background:#fff}.mini{max-width:320px;margin:8px 0}
