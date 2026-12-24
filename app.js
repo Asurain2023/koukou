@@ -50,7 +50,7 @@ function home() {
 }
 // 雨温図をえがく。fig は「12か月の気温;12か月の降水量」
 function chart(f) {
-  const [t, p] = f.split(';').map(x => x.split(',').map(Number)), X = i => 48 + i * 29, Y = v => 150 - v * 3.2, P = v => 230 - v * .5;
+  const [t, p] = f.split(';').map(x => x.split(',').map(Number)), X = i => 48 + i * 29, Y = v => 140 - v * 3, P = v => 230 - v * .5;
   return `<figure><svg viewBox="0 0 440 262" role="img" aria-label="雨温図。気温は1月から順に${t.join('、')}℃、降水量は${p.join('、')}mm">
 ${[-20, 0, 20, 30].map(v => `<path d="M40 ${Y(v)}H400" stroke="var(--line)"/><text x="34" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}${[0, 100, 200, 300].map(v => `<text x="406" y="${P(v) + 4}">${v}</text>`).join('')}
 ${p.map((v, i) => `<rect x="${X(i)}" y="${P(v)}" width="20" height="${v * .5}" fill="#4d8fd6"/><text x="${X(i) + 10}" y="248" text-anchor="middle">${i + 1}</text>`).join('')}
